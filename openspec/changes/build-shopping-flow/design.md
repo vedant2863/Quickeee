@@ -146,6 +146,36 @@ After `applyCoupon` is called successfully, `useNavigate` from React Router redi
 
 The checkout page holds a `isSubmitting` boolean in component state. When Pay is clicked: (1) `isSubmitting` is set to `true`, (2) the Pay button's `onClick` is wrapped in a guard that returns early if `isSubmitting` is already true, (3) after the 1.5 s mock delay and `setOrder`, `navigate` is called. The button also receives `disabled={isSubmitting}`. This prevents double-tap without any library.
 
-### 16. Deployment
+### 16. Component-driven page architecture
+
+Every major page lives in its own folder under `src/pages/<PageName>/`:
+
+```
+src/pages/ProductListing/
+  ProductListing.tsx          ← composes sections; minimal logic
+  components/                 ← page-specific components
+    HeroSection.tsx
+    CategoryFilter.tsx
+    ProductToolbar.tsx
+    ProductGrid.tsx
+    ProductCard.tsx
+    VariantSelector.tsx
+    AddToBagButton.tsx
+    ProductSkeleton.tsx
+  hooks/
+    useProductFilters.ts      ← search, filter, sort state
+```
+
+Rules:
+- The main page component composes sections; it does not contain business logic or large JSX blocks.
+- Complex stateful logic (filtering, form state) lives in `hooks/` within the page folder.
+- Cart mutations stay in the Zustand store; pricing stays in `utils/pricing.ts`.
+- Components used by more than one page move to `src/components/`.
+- Page-specific components stay inside their page folder.
+- Props are always strongly typed; no `any`.
+
+This applies to ProductListing, ShoppingBag, Coupons, Checkout, and OrderSuccess.
+
+### 17. Deployment
 
 The project is deployed as a static Vite build. `npm run build` outputs to `dist/`. The `dist/` directory is deployed to Vercel (preferred) or Netlify via their respective CLI or GitHub integration. For Vercel: `vercel --prod`. For Netlify: `netlify deploy --prod --dir dist`. No environment variables or server-side configuration are needed. A `vercel.json` with `{"rewrites": [{"source": "/(.*)", "destination": "/index.html"}]}` is added to handle client-side routing correctly on Vercel.

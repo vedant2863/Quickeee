@@ -4,7 +4,7 @@ import Footer from "./components/Footer";
 import Checkout from "./pages/Checkout";
 import Coupons from "./pages/Coupons";
 import OrderSuccess from "./pages/OrderSuccess";
-import ProductListing from "./pages/ProductListing";
+import ProductListing from "./pages/ProductListing/ProductListing";
 import ShoppingBag from "./pages/ShoppingBag";
 
 function App() {

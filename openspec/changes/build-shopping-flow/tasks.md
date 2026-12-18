@@ -41,16 +41,17 @@
 
 ## 5. Product Listing Page
 
-- [ ] 5.1 Create `src/pages/ProductListing.tsx` with the hero headline "GOOD FINDS. BETTER VIBES.", Navbar, category filter chips, sort controls (Low to High, High to Low, Discount), and a product grid.
-- [ ] 5.2 Create `src/components/ProductCard.tsx` showing: product image (with `onError` fallback), name, category, current price, MRP struck through, computed discount percentage, badge, variant selector buttons, and an Add to Bag button; verify no `any` types.
-- [ ] 5.3 Implement skeleton loading state: show skeleton placeholder cards while products are initialising (simulate with a brief `useState` delay or flag); verify skeletons appear on first render.
-- [ ] 5.4 Wire search filtering in real time (case-insensitive name match); verify the grid updates as the user types and shows `EmptyState` when no products match.
-- [ ] 5.5 Wire category filtering: selecting a chip shows only matching products; "All" restores the full list; verify both transitions.
-- [ ] 5.6 Wire price and discount sorting: Low to High, High to Low, and Discount (highest % first); verify each sort order is correct.
-- [ ] 5.7 Implement variant selection guard: add-to-bag is blocked and shows a prompt when a product has variants and none is selected; verify the item is not added in this case.
-- [ ] 5.8 Implement Add to Bag: adds item to store, increments Navbar badge, shows `Toast`; verify cart count increases and toast appears.
-- [ ] 5.9 Add Motion staggered entrance animation to the product grid using `variants` + `staggerChildren`; verify animation plays on load and respects `prefers-reduced-motion`.
-- [ ] 5.10 Commit: `feat(products): implement responsive product listing with search filter sort and add-to-bag`.
+- [x] 5.1 Create `src/pages/ProductListing/` folder with `ProductListing.tsx` as the composing entry point, a `components/` subfolder, and a `hooks/` subfolder; replace the existing placeholder `src/pages/ProductListing.tsx` file. The main component renders HeroSection, ProductToolbar, CategoryFilter, and ProductGrid.
+- [x] 5.2 Create `ProductCard.tsx` inside `src/pages/ProductListing/components/` showing: product image (with `onError` fallback), brand, name, current price, MRP struck through, computed discount percentage, badge, variant selector buttons, and an Add to Bag button; verify no `any` types.
+- [x] 5.3 Implement skeleton loading state in `ProductSkeleton.tsx`; show skeleton placeholder cards on initial load via a brief simulated delay flag; verify skeletons appear on first render.
+- [x] 5.4 Create `useProductFilters.ts` in `hooks/`; implement search (case-insensitive name match), category filter, and sort (Low to High, High to Low, Highest Discount); verify the hook returns the correctly filtered and sorted list for all combinations.
+- [x] 5.5 Wire `useProductFilters` into `ProductGrid.tsx`; verify typing in SearchBar hides non-matching products and shows `EmptyState` when nothing matches.
+- [x] 5.6 Wire category filtering via `CategoryFilter.tsx`; verify selecting a chip shows only matching products and "All" restores the full list.
+- [x] 5.7 Wire price and discount sorting via `SortDropdown.tsx` inside `ProductToolbar.tsx`; verify each sort order produces the correct sequence.
+- [x] 5.8 Implement variant selection guard in `VariantSelector.tsx` / `AddToBagButton.tsx`; add-to-bag is blocked and shows an inline prompt when a product has variants and none is selected; verify the item is not added in this case.
+- [x] 5.9 Implement Add to Bag in `AddToBagButton.tsx`: calls `addItem` in the store, the Navbar badge increments, a `Toast` appears; verify cart count increases and toast message is shown.
+- [x] 5.10 Add Motion staggered entrance animation to `ProductGrid.tsx` using `variants` + `staggerChildren`; verify animation plays on initial load and respects `prefers-reduced-motion`.
+- [x] 5.11 Commit: `feat(products): implement responsive product listing with search filter sort and add-to-bag`.
 
 ## 6. Shopping Bag Page
 
