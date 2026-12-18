@@ -2,8 +2,8 @@
 
 ## 0. Git Setup
 
-- [ ] 0.1 Run `git status` and confirm the working tree is clean before starting any work; create and checkout branch `feat/quickeee-ecommerce-checkout` and verify it is the active branch with `git branch`.
-- [ ] 0.2 Verify `.gitignore` excludes `node_modules/`, `dist/`, `.env`, and `*.local`; add any missing entries; commit: `chore(git): configure gitignore for node project`.
+- [x] 0.1 Run `git status` and confirm the working tree is clean before starting any work; create and checkout branch `feat/quickeee-ecommerce-checkout` and verify it is the active branch with `git branch`.
+- [x] 0.2 Verify `.gitignore` excludes `node_modules/`, `dist/`, `.env`, and `*.local`; add any missing entries; commit: `chore(git): configure gitignore for node project`.
 
 ## 1. Project Setup and Design System
 

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Quickeee color palette */
+  --color-bg: #f8f7f0;
+  --color-primary: #d9ff43;
+  --color-pink: #ff83b7;
+  --color-orange: #ff7043;
+  --color-lavender: #b8a3ff;
+  --color-sky: #8edfff;
+  --color-ink: #171717;
+  --color-white: #ffffff;
+  --color-muted: #6b7280;
+  --color-border: #e5e4dc;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Spacing overrides */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #f8f7f0;
+  color: #171717;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heading font */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  margin: 0;
+  color: #171717;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f7f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9ff43;
+  border-radius: 3px;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #d9ff43;
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: #d9ff43;
+  color: #171717;
+}
