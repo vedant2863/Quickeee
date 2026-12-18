@@ -26,9 +26,9 @@
 
 ## 3. Zustand Store
 
-- [ ] 3.1 Create `src/store/useStore.ts` with a Zustand store using `persist` middleware. Slices: `cart` (items, addItem, removeItem, updateQuantity, updateVariant, clearCart), `coupon` (activeCoupon, applyCoupon, removeCoupon — persist this slice), `checkout` (address initialised with mock saved address, paymentMethod, paymentDetails), `order` (completedOrder, setOrder, clearOrder — persist this slice). Persist `cart`, `coupon`, and `order` to LocalStorage.
-- [ ] 3.2 Verify: adding an item and refreshing retains it; adding the same product+variant twice increments quantity; applying a coupon and refreshing retains the coupon.
-- [ ] 3.3 Commit: `feat(store): implement zustand cart coupon and order store with localstorage persistence`.
+- [x] 3.1 Create `src/store/useStore.ts` with a Zustand store using `persist` middleware. Slices: `cart` (items, addItem, removeItem, updateQuantity, updateVariant, clearCart), `coupon` (activeCoupon, applyCoupon, removeCoupon — persist this slice), `checkout` (address initialised with mock saved address, paymentMethod, paymentDetails), `order` (completedOrder, setOrder, clearOrder — persist this slice). Persist `cart`, `coupon`, and `order` to LocalStorage.
+- [x] 3.2 Verify: adding an item and refreshing retains it; adding the same product+variant twice increments quantity; applying a coupon and refreshing retains the coupon.
+- [x] 3.3 Commit: `feat(store): implement zustand cart coupon and order store with localstorage persistence`.
 
 ## 4. Shared Components
 
