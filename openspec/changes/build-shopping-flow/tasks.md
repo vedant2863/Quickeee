@@ -32,12 +32,12 @@
 
 ## 4. Shared Components
 
-- [ ] 4.1 Create `src/components/Navbar.tsx` with Quickeee logo, bag icon with live cart-count badge, and navigation links; verify badge reflects total cart item count.
-- [ ] 4.2 Create `src/components/Footer.tsx` with minimal branding; verify it renders without TypeScript errors.
-- [ ] 4.3 Create `src/components/Toast.tsx` accepting a message prop; auto-dismisses after 3 s with a fade-out animation; verify it appears and disappears when triggered.
-- [ ] 4.4 Create `src/components/EmptyState.tsx` accepting `title`, `description`, and optional `action` props; verify it renders correctly with and without the action button.
-- [ ] 4.5 Create `src/components/PriceSummary.tsx` displaying five lines: total MRP, product discount, coupon discount, delivery fee, and payable amount; consuming the store via pricing utilities; verify all values are non-negative and sum correctly.
-- [ ] 4.6 Commit: `feat(components): add shared navbar footer toast empty-state and price-summary components`.
+- [x] 4.1 Create `src/components/Navbar.tsx` with Quickeee logo, bag icon with live cart-count badge, and navigation links; verify badge reflects total cart item count.
+- [x] 4.2 Create `src/components/Footer.tsx` with minimal branding; verify it renders without TypeScript errors.
+- [x] 4.3 Create `src/components/Toast.tsx` accepting a message prop; auto-dismisses after 3 s with a fade-out animation; verify it appears and disappears when triggered.
+- [x] 4.4 Create `src/components/EmptyState.tsx` accepting `title`, `description`, and optional `action` props; verify it renders correctly with and without the action button.
+- [x] 4.5 Create `src/components/PriceSummary.tsx` displaying five lines: total MRP, product discount, coupon discount, delivery fee, and payable amount; consuming the store via pricing utilities; verify all values are non-negative and sum correctly.
+- [x] 4.6 Commit: `feat(components): add shared navbar footer toast empty-state and price-summary components`.
 
 ## 5. Product Listing Page
 
