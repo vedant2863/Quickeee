@@ -7,22 +7,22 @@
 
 ## 1. Project Setup and Design System
 
-- [ ] 1.1 Run `npm create vite@latest . -- --template react-ts` in the project root and verify `package.json`, `vite.config.ts`, `src/main.tsx`, and `src/App.tsx` exist.
-- [ ] 1.2 Install runtime dependencies — `react-router-dom`, `zustand`, `motion`, `lucide-react` — and verify `npm install` completes without errors.
-- [ ] 1.3 Install and initialise Tailwind CSS (`tailwindcss`, `postcss`, `autoprefixer`); create `tailwind.config.js` with custom color tokens: `primary: #D9FF43`, `pink: #FF83B7`, `orange: #FF7043`, `lavender: #B8A3FF`, `sky: #8EDFFF`, `bg: #F8F7F0`; verify Tailwind classes compile.
-- [ ] 1.4 Add Google Fonts CDN links to `index.html` for Space Grotesk and Inter; verify both fonts render in the browser.
-- [ ] 1.5 Set up `src/App.tsx` with `BrowserRouter` and five `<Route>` entries (`/`, `/bag`, `/coupons`, `/checkout`, `/order-success`); verify the dev server starts at `localhost:5173` with no console errors.
-- [ ] 1.6 Create `src/types/index.ts` with interfaces: `Product`, `ProductVariant`, `CartItem`, `Coupon`, `CouponType`, `Address`, `PaymentMethod`, `Order`; verify `tsc --noEmit` passes.
-- [ ] 1.7 Commit scaffold: `chore(project): initialize vite react typescript application` — stage only config and scaffold files.
+- [x] 1.1 Run `npm create vite@latest . -- --template react-ts` in the project root and verify `package.json`, `vite.config.ts`, `src/main.tsx`, and `src/App.tsx` exist.
+- [x] 1.2 Install runtime dependencies — `react-router-dom`, `zustand`, `motion`, `lucide-react` — and verify `npm install` completes without errors.
+- [x] 1.3 Install and initialise Tailwind CSS (`tailwindcss`, `postcss`, `autoprefixer`); create `tailwind.config.js` with custom color tokens: `primary: #D9FF43`, `pink: #FF83B7`, `orange: #FF7043`, `lavender: #B8A3FF`, `sky: #8EDFFF`, `bg: #F8F7F0`; verify Tailwind classes compile.
+- [x] 1.4 Add Google Fonts CDN links to `index.html` for Space Grotesk and Inter; verify both fonts render in the browser.
+- [x] 1.5 Set up `src/App.tsx` with `BrowserRouter` and five `<Route>` entries (`/`, `/bag`, `/coupons`, `/checkout`, `/order-success`); verify the dev server starts at `localhost:5173` with no console errors.
+- [x] 1.6 Create `src/types/index.ts` with interfaces: `Product`, `ProductVariant`, `CartItem`, `Coupon`, `CouponType`, `Address`, `PaymentMethod`, `Order`; verify `tsc --noEmit` passes.
+- [x] 1.7 Commit scaffold: `chore(project): initialize vite react typescript application` — stage only config and scaffold files.
 
 ## 2. Data Layer and Utilities
 
-- [ ] 2.1 Create `src/data/products.ts` with at least 12 typed `Product` objects covering ≥4 categories, deterministic Unsplash photo URLs, variant arrays where applicable, badges, current prices, and MRP (original price) where applicable; verify every product matches the `Product` interface.
-- [ ] 2.2 Create `src/data/coupons.ts` with the five coupons: `QUICK10` (10% off), `FIRST100` (₹100 flat), `VIBE20` (20% off, min ₹500, cap ₹300), `SAVE150` (₹150 flat), `FREESHIP` (free delivery); each with a code, title, description, minimum order value, and expiry date; verify each matches the `Coupon` interface.
-- [ ] 2.3 Create `src/utils/pricing.ts` with: `calcSubtotal`, `calcMRP`, `calcProductDiscount`, `calcDelivery`, `calcDiscount`, `calcTotal`, `calcFreeDeliveryShortfall`, and `formatINR`; verify correct outputs for hand-checked inputs including the free-delivery threshold and COD cap logic.
-- [ ] 2.4 Create `src/utils/validate.ts` with `validateAddress` and `validatePayment` (accepts payable amount for COD ₹5,000 check); verify: missing fields, non-10-digit phone, invalid email, COD over ₹5,000, missing UPI ID, missing card fields, and no bank selected all produce correct error strings.
-- [ ] 2.5 Create `src/utils/order.ts` with `generateOrderId` (returns `QK-XXXXXXXX` format) and `calcEstimatedDelivery` (3–5 business days); verify both return correctly shaped values.
-- [ ] 2.6 Commit: `docs(data): add typescript interfaces and mock product coupon and pricing data`.
+- [x] 2.1 Create `src/data/products.ts` with at least 12 typed `Product` objects covering ≥4 categories, deterministic Unsplash photo URLs, variant arrays where applicable, badges, current prices, and MRP (original price) where applicable; verify every product matches the `Product` interface.
+- [x] 2.2 Create `src/data/coupons.ts` with the five coupons: `QUICK10` (10% off), `FIRST100` (₹100 flat), `VIBE20` (20% off, min ₹500, cap ₹300), `SAVE150` (₹150 flat), `FREESHIP` (free delivery); each with a code, title, description, minimum order value, and expiry date; verify each matches the `Coupon` interface.
+- [x] 2.3 Create `src/utils/pricing.ts` with: `calcSubtotal`, `calcMRP`, `calcProductDiscount`, `calcDelivery`, `calcDiscount`, `calcTotal`, `calcFreeDeliveryShortfall`, and `formatINR`; verify correct outputs for hand-checked inputs including the free-delivery threshold and COD cap logic.
+- [x] 2.4 Create `src/utils/validate.ts` with `validateAddress` and `validatePayment` (accepts payable amount for COD ₹5,000 check); verify: missing fields, non-10-digit phone, invalid email, COD over ₹5,000, missing UPI ID, missing card fields, and no bank selected all produce correct error strings.
+- [x] 2.5 Create `src/utils/order.ts` with `generateOrderId` (returns `QK-XXXXXXXX` format) and `calcEstimatedDelivery` (3–5 business days); verify both return correctly shaped values.
+- [x] 2.6 Commit: `docs(data): add typescript interfaces and mock product coupon and pricing data`.
 
 ## 3. Zustand Store
 

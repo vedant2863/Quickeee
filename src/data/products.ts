@@ -1,0 +1,212 @@
+import type { Product } from '../types'
+
+// All Unsplash photo IDs are stable, well-known images.
+// Each URL uses w=600&q=80 for consistent sizing.
+
+export const PRODUCTS: Product[] = [
+  // ── FOOTWEAR ──────────────────────────────────────────────────────────────
+  {
+    id: 'shoe-001',
+    name: 'AirStreak Runner',
+    brand: 'StepLab',
+    category: 'Footwear',
+    description: 'Lightweight mesh runner with responsive cushioning. Built for speed, styled for the streets.',
+    price: 2499,
+    mrp: 3499,
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80',
+    badge: 'BESTSELLER',
+    variants: [
+      { id: 'shoe-001-uk6', label: 'UK 6', type: 'size', inStock: true },
+      { id: 'shoe-001-uk7', label: 'UK 7', type: 'size', inStock: true },
+      { id: 'shoe-001-uk8', label: 'UK 8', type: 'size', inStock: true },
+      { id: 'shoe-001-uk9', label: 'UK 9', type: 'size', inStock: true },
+      { id: 'shoe-001-uk10', label: 'UK 10', type: 'size', inStock: false },
+    ],
+  },
+  {
+    id: 'shoe-002',
+    name: 'CloudWalk Low',
+    brand: 'Novafoot',
+    category: 'Footwear',
+    description: 'Minimalist low-top with memory foam insole. Goes with everything — literally.',
+    price: 1799,
+    mrp: 2299,
+    image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80',
+    badge: 'NEW',
+    variants: [
+      { id: 'shoe-002-uk6', label: 'UK 6', type: 'size', inStock: true },
+      { id: 'shoe-002-uk7', label: 'UK 7', type: 'size', inStock: true },
+      { id: 'shoe-002-uk8', label: 'UK 8', type: 'size', inStock: true },
+      { id: 'shoe-002-uk9', label: 'UK 9', type: 'size', inStock: false },
+    ],
+  },
+  {
+    id: 'shoe-003',
+    name: 'GripTerra Hiker',
+    brand: 'TrailCo',
+    category: 'Footwear',
+    description: 'Rugged outsole for all terrains. Waterproof upper with padded ankle support.',
+    price: 3299,
+    mrp: 4199,
+    image: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80',
+    badge: 'TRENDING',
+    variants: [
+      { id: 'shoe-003-uk7', label: 'UK 7', type: 'size', inStock: true },
+      { id: 'shoe-003-uk8', label: 'UK 8', type: 'size', inStock: true },
+      { id: 'shoe-003-uk9', label: 'UK 9', type: 'size', inStock: true },
+      { id: 'shoe-003-uk10', label: 'UK 10', type: 'size', inStock: true },
+    ],
+  },
+
+  // ── APPAREL ───────────────────────────────────────────────────────────────
+  {
+    id: 'app-001',
+    name: 'Oversized Acid Tee',
+    brand: 'DropCloth',
+    category: 'Apparel',
+    description: 'Ultra-soft 240gsm cotton drop-shoulder tee. Pre-washed, pre-shrunk, pre-perfect.',
+    price: 699,
+    mrp: 999,
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+    badge: 'TRENDING',
+    variants: [
+      { id: 'app-001-xs', label: 'XS', type: 'size', inStock: true },
+      { id: 'app-001-s', label: 'S', type: 'size', inStock: true },
+      { id: 'app-001-m', label: 'M', type: 'size', inStock: true },
+      { id: 'app-001-l', label: 'L', type: 'size', inStock: true },
+      { id: 'app-001-xl', label: 'XL', type: 'size', inStock: false },
+    ],
+  },
+  {
+    id: 'app-002',
+    name: 'Cargo Wide Pants',
+    brand: 'DropCloth',
+    category: 'Apparel',
+    description: 'Six-pocket cargo trousers in heavy ripstop. The kind of pants that just work.',
+    price: 1299,
+    mrp: 1799,
+    image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80',
+    badge: 'NEW',
+    variants: [
+      { id: 'app-002-s', label: 'S', type: 'size', inStock: true },
+      { id: 'app-002-m', label: 'M', type: 'size', inStock: true },
+      { id: 'app-002-l', label: 'L', type: 'size', inStock: true },
+      { id: 'app-002-xl', label: 'XL', type: 'size', inStock: true },
+    ],
+  },
+  {
+    id: 'app-003',
+    name: 'Puffer Vest',
+    brand: 'ArcLayer',
+    category: 'Apparel',
+    description: 'Recycled fill puffer vest. Lightweight warmth without the bulk.',
+    price: 2199,
+    mrp: 2799,
+    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80',
+    badge: 'BESTSELLER',
+    variants: [
+      { id: 'app-003-black', label: 'Black', type: 'color', inStock: true },
+      { id: 'app-003-olive', label: 'Olive', type: 'color', inStock: true },
+      { id: 'app-003-cream', label: 'Cream', type: 'color', inStock: false },
+    ],
+  },
+
+  // ── TECH ──────────────────────────────────────────────────────────────────
+  {
+    id: 'tech-001',
+    name: 'NoiseBlock Pro Earbuds',
+    brand: 'Audix',
+    category: 'Tech',
+    description: 'Hybrid ANC with 30h battery. IPX5 rated. Your noise, cancelled.',
+    price: 4499,
+    mrp: 5999,
+    image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80',
+    badge: 'BESTSELLER',
+    variants: [
+      { id: 'tech-001-white', label: 'White', type: 'color', inStock: true },
+      { id: 'tech-001-black', label: 'Black', type: 'color', inStock: true },
+      { id: 'tech-001-sage', label: 'Sage', type: 'color', inStock: true },
+    ],
+  },
+  {
+    id: 'tech-002',
+    name: 'SlimCharge 10K',
+    brand: 'VoltKit',
+    category: 'Tech',
+    description: '10,000 mAh slim power bank with 20W PD. Fits in your back pocket.',
+    price: 1299,
+    mrp: 1799,
+    image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600&q=80',
+    badge: 'NEW',
+    variants: [],
+  },
+  {
+    id: 'tech-003',
+    name: 'Desk Mat XL',
+    brand: 'SetupCo',
+    category: 'Tech',
+    description: '900×400mm micro-textured desk mat. Stitched edges, anti-slip base.',
+    price: 849,
+    mrp: 1199,
+    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80',
+    variants: [
+      { id: 'tech-003-black', label: 'Black', type: 'color', inStock: true },
+      { id: 'tech-003-green', label: 'Sage Green', type: 'color', inStock: true },
+      { id: 'tech-003-pink', label: 'Blush Pink', type: 'color', inStock: true },
+    ],
+  },
+
+  // ── LIFESTYLE ─────────────────────────────────────────────────────────────
+  {
+    id: 'life-001',
+    name: 'Ceramic Pour-Over Set',
+    brand: 'BrewHouse',
+    category: 'Lifestyle',
+    description: 'Hand-thrown ceramic dripper, server, and mug. For the coffee ritual you deserve.',
+    price: 1649,
+    mrp: 2199,
+    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80',
+    badge: 'TRENDING',
+    variants: [
+      { id: 'life-001-white', label: 'White', type: 'color', inStock: true },
+      { id: 'life-001-terracotta', label: 'Terracotta', type: 'color', inStock: true },
+    ],
+  },
+  {
+    id: 'life-002',
+    name: 'Linen Tote Bag',
+    brand: 'CarryAll',
+    category: 'Lifestyle',
+    description: '100% washed linen tote with interior zip pocket. Market days sorted.',
+    price: 599,
+    mrp: 799,
+    image: 'https://images.unsplash.com/photo-1544816565-aa8c1166648f?w=600&q=80',
+    badge: 'NEW',
+    variants: [
+      { id: 'life-002-natural', label: 'Natural', type: 'color', inStock: true },
+      { id: 'life-002-black', label: 'Black', type: 'color', inStock: true },
+      { id: 'life-002-sage', label: 'Sage', type: 'color', inStock: true },
+    ],
+  },
+  {
+    id: 'life-003',
+    name: 'Scented Soy Candle',
+    brand: 'WaxLab',
+    category: 'Lifestyle',
+    description: 'Hand-poured, 55hr burn time. Earthy amber and cedarwood notes.',
+    price: 449,
+    mrp: 549,
+    image: 'https://images.unsplash.com/photo-1602874801006-424d6de5f52f?w=600&q=80',
+    variants: [
+      { id: 'life-003-amber', label: 'Amber & Cedar', type: 'flavor', inStock: true },
+      { id: 'life-003-citrus', label: 'Citrus & Mint', type: 'flavor', inStock: true },
+      { id: 'life-003-floral', label: 'Floral & Musk', type: 'flavor', inStock: false },
+    ],
+  },
+]
+
+/** All unique categories derived from the product list. */
+export const CATEGORIES: string[] = [
+  'All',
+  ...Array.from(new Set(PRODUCTS.map((p) => p.category))),
+]
