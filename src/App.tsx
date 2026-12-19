@@ -1,18 +1,18 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Checkout from "./pages/Checkout";
-import Coupons from "./pages/Coupons";
-import OrderSuccess from "./pages/OrderSuccess";
-import ProductListing from "./pages/ProductListing/ProductListing";
-import ShoppingBag from "./pages/ShoppingBag/ShoppingBag";
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer/Footer'
+import Navbar from './components/Navbar/Navbar'
+import Checkout from './pages/Checkout/Checkout'
+import Coupons from './pages/Coupons/Coupons'
+import OrderSuccess from './pages/OrderSuccess/OrderSuccess'
+import ProductListing from './pages/ProductListing/ProductListing'
+import ShoppingBag from './pages/ShoppingBag/ShoppingBag'
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="flex flex-col min-h-screen">
+      <div className="flex min-h-screen flex-col">
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 pb-28 sm:pb-24">
           <Routes>
             <Route path="/" element={<ProductListing />} />
             <Route path="/bag" element={<ShoppingBag />} />
@@ -24,7 +24,7 @@ function App() {
         <Footer />
       </div>
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

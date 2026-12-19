@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ShoppingBag as BagIcon } from 'lucide-react'
 import EmptyState from '../../components/EmptyState'
-import PriceSummary from '../../components/PriceSummary'
+import PriceSummary from '../../components/PriceSummary/PriceSummary'
 import BagHeader from './components/BagHeader'
 import CartItemList from './components/CartItemList'
 import { useShoppingBag } from './hooks/useShoppingBag'
