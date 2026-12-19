@@ -1,150 +1,98 @@
-# Quickeee 🛍️
+# Quickeee
 
-### A playful shopping experience built with React, TypeScript, and Zustand.
+### A playful, responsive shopping experience built with React, TypeScript, and Zustand.
 
-Quickeee is a responsive, frontend-only shopping flow for a fictional Indian lifestyle store. It takes shoppers from product discovery through coupons and mock checkout to order confirmation.
+Quickeee is a frontend-only storefront for a fictional Indian lifestyle shop. Explore products, manage a bag, apply coupons, complete a clearly labelled mock checkout, and view an order confirmation.
 
----
+**Live demo:** [quickeee-b6h2.vercel.app](https://quickeee-b6h2.vercel.app/)
 
-## ✨ Screenshots
+## Screenshots
 
 | Product Listing | Shopping Bag |
 |---|---|
-| ![Product listing route](./public/screenshots/product-listing-route.jpg) | ![Shopping bag route](./public/screenshots/shopping-bag-route.jpg) |
+| ![Product listing](./public/screenshots/product-listing-route.jpg) | ![Shopping bag](./public/screenshots/shopping-bag-route.jpg) |
 
 | Coupons | Checkout |
 |---|---|
-| ![Coupons route](./public/screenshots/coupons-route.jpg) | ![Checkout route](./public/screenshots/checkout-route.jpg) |
+| ![Coupons](./public/screenshots/coupons-route.jpg) | ![Checkout](./public/screenshots/checkout-route.jpg) |
 
 | Order Confirmation |
 |---|
-| ![Order success route](./public/screenshots/order-success-route.jpg) |
+| ![Order confirmation](./public/screenshots/order-success-route.jpg) |
 
-The captures show all five routes at the available 776 CSS-pixel browser viewport. Separate phone-sized and desktop-wide captures remain to be added.
+## Features
 
----
+- Browse, search, filter, and sort the product catalogue; choose product variants.
+- Add products to the bag, update quantities, and review itemized totals.
+- Apply eligible coupons and see why other offers are unavailable.
+- Check out using mocked UPI, card, net banking, or cash on delivery.
+- View a persistent order confirmation with purchased items and accurate payment status.
+- Use the flow on mobile or desktop, with keyboard-accessible controls and reduced-motion support.
 
-## 🚀 Overview
+## Tech stack
 
-This project demonstrates a complete client-side shopping journey with synchronized cart totals, coupon eligibility, safe mocked payment options, and a persisted order receipt.
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS 4
+- Zustand
+- React Router
+- Motion and Lucide React
+- LocalStorage for client-side shopping and order state
 
-## ✨ Features
+## Shopping journey
 
-### Product discovery
-- Browse 12 curated products with search, category filters, and sorting.
-- Select product variants and add items to the bag.
+`Product Listing → Shopping Bag → Coupons → Checkout → Order Confirmation`
 
-### Shopping bag and coupons
-- Change quantities and variants, remove items, and review a five-line price breakdown.
-- See delivery charges and the free-delivery threshold.
-- Apply one coupon at a time; expired and ineligible offers show clear reasons.
+## Architecture
 
-### Mock checkout and confirmation
-- Use a saved mock address or edit delivery details.
-- Choose UPI, card, net banking, or cash on delivery.
-- Validate payment methods and enforce the COD amount limit.
-- Review a receipt from the saved order snapshot; COD is shown as payable on delivery.
-
-### User experience
-- Responsive page layouts, accessible controls, visible focus states, and reduced-motion support.
-- Persist shopping and order state locally across refreshes.
-
-## 🧰 Tech stack
-
-| Technology | Purpose |
-|---|---|
-| React 19 + TypeScript | Typed, component-based interface |
-| Vite | Development server and production build |
-| Tailwind CSS 4 | Utility-first styling |
-| Zustand | Shared cart, coupon, and order state |
-| React Router | Client-side routes |
-| Motion | Interface animations |
-| Lucide React | Icons |
-| LocalStorage | Client-side persistence |
-
-## 🔄 User journey
-
-```text
-Product Listing → Shopping Bag → Coupons → Checkout → Order Confirmation
-```
-
-## 🏗️ Architecture
-
-Major pages own their page-specific components and hooks. Shared UI lives in `src/components/`; state, fixtures, types, and business logic are kept separately.
+The app is organized by feature: each major screen has its own page folder and page-specific components. Shared UI is in `src/components/`, while mock data, state, types, and business logic live in their respective folders.
 
 ```text
 src/
-├── components/
-│   ├── Footer/
-│   ├── Navbar/
-│   ├── PriceSummary/
-│   ├── Toast/
-│   └── EmptyState.tsx
-├── data/
-│   ├── products.ts
-│   └── coupons.ts
-├── pages/
-│   ├── ProductListing/
-│   ├── ShoppingBag/
-│   ├── Coupons/
-│   ├── Checkout/
-│   └── OrderSuccess/
-├── store/
-│   └── useStore.ts
-├── types/
-│   └── index.ts
-└── utils/
-    ├── coupons.ts
-    ├── order.ts
-    ├── payment.ts
-    ├── pricing.ts
-    └── validate.ts
+├── components/   # Shared navigation, footer, price summary, and UI
+├── data/         # Product and coupon fixtures
+├── pages/        # Listing, bag, coupons, checkout, and confirmation
+├── store/        # Shared Zustand state
+├── types/        # Shared TypeScript types
+└── utils/        # Pricing, coupons, payment validation, and order helpers
 ```
 
-## 🎨 Design decisions and thought process
+## Design direction and decisions
 
-- **Visual direction:** A playful, editorial storefront with warm off-white surfaces, near-black type, acid-lime actions, and pink, orange, lavender, and sky-blue accents. Space Grotesk gives headings energy; Inter keeps details and forms readable. Checkout is calmer and clearly labelled as a demo.
-- **Architecture:** Page-local folders keep screen-specific UI close to its page; shared navigation, footer, price summary, and toast components are reusable.
-- **State and safety:** Zustand and pricing/coupon utilities keep totals consistent. Mock data and LocalStorage make the journey refresh-safe; payment inputs remain transient and are excluded from saved orders.
-- **Trade-offs:** A frontend-only build is simple to run and explore, but cannot validate live inventory, fulfillment, or payment behavior. Product imagery depends on external Unsplash URLs.
-- **With more time:** Add focused pricing and checkout tests, broaden keyboard and screen-reader checks, and package optimized product images locally. Real services would need a backend and a separately reviewed payment integration.
+- **Visual direction:** A playful, editorial storefront with warm off-white surfaces, near-black type, acid-lime actions, and pink, orange, lavender, and sky-blue accents.
+- **Typography:** Space Grotesk adds character to headings; Inter keeps product details and checkout forms easy to scan.
+- **Component structure:** Page-specific UI stays close to its screen, while shared components and centralized pricing logic keep the experience consistent.
+- **State and safety:** Zustand and LocalStorage keep the mock shopping journey in sync across refreshes. Payment inputs are transient and are not included in saved order data.
+- **Trade-off:** A frontend-only app is easy to run and explore, but cannot provide live inventory, fulfillment, or payment processing.
+- **With more time:** Add focused pricing and checkout tests, broaden screen-reader testing, and package optimized product images locally.
 
-## ⚙️ Installation and setup
+## Getting started
 
-Requires a current Node.js LTS release and npm. From the project root:
+Requires Node.js (LTS recommended) and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local address printed by Vite.
 
-## 🏭 Build and verification
+## Build and checks
 
 ```bash
-npm run lint
 npx tsc --noEmit
+npm run lint
 npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`. No automated unit-test script is configured; exercise the complete flow in the browser.
+Vite writes the production build to `dist/`.
 
-## 🎬 Demo video and submission links
+## Mock payment and limitations
 
-- **Demo video:** Not recorded yet. The required 1–2 minute video should show the journey from listing through order success.
-- **Live demo:** Not deployed yet.
-- **Public GitHub repository:** Submit this project from a public repository and include its actual URL with the assignment response.
-- **Reply deadline:** Respond to the original assignment message within the required five-day window.
+Payments are simulated in the browser. No real payment gateway is connected and no money is charged. Use dummy details only.
 
-## ⚠️ Known limitations
-
-- No backend, authentication, inventory service, or real order fulfillment.
-- Product and coupon data, address, and order confirmation are mock data stored client-side.
-- Product photography is loaded from Unsplash and requires an internet connection; the UI includes an image fallback.
+- There is no backend, authentication, inventory service, or live fulfillment.
+- Product, coupon, address, and order data are mocked and stored client-side.
+- Product images are loaded from Unsplash and require an internet connection.
 - Payment and delivery options are demonstrations, not live integrations.
-
-## 🔒 Mock payment disclaimer
-
-All payments are simulated in the browser. No real payment gateway is connected and no money is charged. Use dummy details only; raw payment inputs are not saved with completed orders.
