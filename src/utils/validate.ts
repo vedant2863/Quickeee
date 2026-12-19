@@ -1,5 +1,6 @@
 import type { Address, PaymentDetails, PaymentMethodType } from '../types'
 import { COD_MAX_AMOUNT } from './pricing'
+import { detectCardNetwork } from './payment'
 
 export type FieldErrors = Record<string, string>
 
@@ -56,7 +57,7 @@ export function validateAddress(address: Partial<Address>): FieldErrors {
 
 // ─── Payment validation ───────────────────────────────────────────────────────
 
-const UPI_ID_REGEX = /^[\w.\-]+@[\w]+$/   // basic VPA format: handle@provider
+const UPI_ID_REGEX = /^[\w.-]+@[\w]+$/   // basic VPA format: handle@provider
 
 /**
  * Validate payment details for the selected method.
@@ -86,57 +87,50 @@ export function validatePayment(
     return errors
   }
 
-  if (!details) {
-    errors.method = 'Payment details are required'
-    return errors
-  }
-
   if (method === 'upi') {
-    const upi = details as { upiId?: string }
-    if (!upi.upiId?.trim()) {
+    const upiId = details?.method === 'upi' ? details.upiId : undefined
+    if (!upiId?.trim()) {
       errors.upiId = 'UPI ID or app selection is required'
-    } else if (!UPI_ID_REGEX.test(upi.upiId.trim())) {
+    } else if (!UPI_ID_REGEX.test(upiId.trim())) {
       errors.upiId = 'Enter a valid UPI ID (e.g. name@upi)'
     }
     return errors
   }
 
   if (method === 'card') {
-    const card = details as {
-      number?: string
-      expiry?: string
-      cvv?: string
-      nameOnCard?: string
-    }
-
-    const digits = (card.number ?? '').replace(/\s/g, '')
+    const card = details?.method === 'card' ? details : null
+    const digits = (card?.number ?? '').replace(/\D/g, '')
     if (!digits) {
       errors.number = 'Card number is required'
-    } else if (digits.length < 16) {
+    } else if (digits.length !== 16) {
       errors.number = 'Enter a valid 16-digit card number'
+    } else if (detectCardNetwork(digits) === 'unknown') {
+      errors.number = 'Use a supported Visa, Mastercard, or RuPay demo number'
     }
 
-    if (!card.expiry?.trim()) {
+    if (!card?.expiry?.trim()) {
       errors.expiry = 'Expiry date is required'
     } else if (!/^\d{2}\/\d{2}$/.test(card.expiry.trim())) {
       errors.expiry = 'Enter expiry as MM/YY'
     } else {
-      // Check the card hasn't expired
       const [mm, yy] = card.expiry.split('/').map(Number)
-      const expDate = new Date(2000 + yy, mm - 1, 1)
-      const now = new Date()
-      if (expDate < new Date(now.getFullYear(), now.getMonth(), 1)) {
+      if (mm < 1 || mm > 12) {
+        errors.expiry = 'Enter a valid expiry month'
+      } else if (
+        new Date(2000 + yy, mm - 1, 1) <
+        new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+      ) {
         errors.expiry = 'This card has expired'
       }
     }
 
-    if (!card.cvv?.trim()) {
+    if (!card?.cvv?.trim()) {
       errors.cvv = 'CVV is required'
     } else if (!/^\d{3,4}$/.test(card.cvv.trim())) {
       errors.cvv = 'Enter a valid 3 or 4-digit CVV'
     }
 
-    if (!card.nameOnCard?.trim()) {
+    if (!card?.nameOnCard?.trim()) {
       errors.nameOnCard = 'Name on card is required'
     }
 
@@ -144,8 +138,8 @@ export function validatePayment(
   }
 
   if (method === 'netbanking') {
-    const nb = details as { bank?: string }
-    if (!nb.bank?.trim()) {
+    const bank = details?.method === 'netbanking' ? details.bank : undefined
+    if (!bank?.trim()) {
       errors.bank = 'Please select a bank'
     }
     return errors

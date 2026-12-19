@@ -10,6 +10,7 @@ interface PriceSummaryProps {
   showPlaceOrderButton?: boolean
   onPlaceOrder?: () => void
   isProcessing?: boolean
+  isPlaceOrderDisabled?: boolean
 }
 
 export default function PriceSummary({
@@ -18,6 +19,7 @@ export default function PriceSummary({
   showPlaceOrderButton = false,
   onPlaceOrder,
   isProcessing = false,
+  isPlaceOrderDisabled = false,
 }: PriceSummaryProps) {
   const items = useStore((state) => state.items)
   const activeCoupon = useStore((state) => state.activeCoupon)
@@ -47,6 +49,7 @@ export default function PriceSummary({
         showPlaceOrderButton={showPlaceOrderButton}
         onPlaceOrder={onPlaceOrder}
         isProcessing={isProcessing}
+        isPlaceOrderDisabled={isPlaceOrderDisabled}
       />
     </div>
   )

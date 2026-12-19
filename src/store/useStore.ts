@@ -14,6 +14,7 @@ import type {
 import { COUPONS } from "../data/coupons";
 import { calcSubtotal } from "../utils/pricing";
 import { getCouponEligibility, isCouponExpired } from "../utils/coupons";
+import { sanitizeOrderForPersistence } from "../utils/order";
 
 // ─── Mock saved address (pre-filled in checkout) ──────────────────────────────
 
@@ -258,9 +259,14 @@ export const useStore = create<StoreState>()(
       completedOrder: null,
 
       setOrder(order) {
-        set({ completedOrder: order });
-        // Clear the cart and coupon after a successful order
-        get().clearCart();
+        set({
+          completedOrder: sanitizeOrderForPersistence(order),
+          items: [],
+          activeCoupon: null,
+          address: MOCK_SAVED_ADDRESS,
+          paymentMethod: null,
+          paymentDetails: null,
+        });
       },
 
       clearOrder() {
@@ -276,8 +282,21 @@ export const useStore = create<StoreState>()(
       partialize: (state) => ({
         items: state.items,
         activeCoupon: state.activeCoupon,
-        completedOrder: state.completedOrder,
+        completedOrder: state.completedOrder
+          ? sanitizeOrderForPersistence(state.completedOrder)
+          : null,
       }),
+      version: 1,
+      migrate: (persistedState) => {
+        const persisted = persistedState as Partial<StoreState>;
+        return {
+          items: persisted.items ?? [],
+          activeCoupon: persisted.activeCoupon ?? null,
+          completedOrder: persisted.completedOrder
+            ? sanitizeOrderForPersistence(persisted.completedOrder)
+            : null,
+        };
+      },
       // Drop any hydrated coupon that is now expired or structurally invalid.
       onRehydrateStorage: () => (state) => {
         if (!state) return;

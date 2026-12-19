@@ -1,4 +1,4 @@
-import type { CartItem, Order, OrderItem, Address, PaymentDetails, PaymentMethodType, Coupon, OrderStatus } from '../types'
+import type { CartItem, Order, OrderItem, Address, PaymentMethodType, Coupon, OrderStatus } from '../types'
 import { calcPriceSummary } from './pricing'
 
 // ─── Order ID ─────────────────────────────────────────────────────────────────
@@ -40,7 +40,10 @@ export function calcEstimatedDelivery(): string {
     }
   }
 
-  return target.toISOString().split('T')[0] // "YYYY-MM-DD"
+  const year = target.getFullYear().toString().padStart(4, '0')
+  const month = (target.getMonth() + 1).toString().padStart(2, '0')
+  const day = target.getDate().toString().padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 // ─── Order snapshot builder ───────────────────────────────────────────────────
@@ -53,10 +56,9 @@ export function buildOrder(params: {
   items: CartItem[]
   address: Address
   paymentMethod: PaymentMethodType
-  paymentDetails: PaymentDetails
   coupon: Coupon | null
 }): Order {
-  const { items, address, paymentMethod, paymentDetails, coupon } = params
+  const { items, address, paymentMethod, coupon } = params
 
   const summary = calcPriceSummary(items, coupon)
 
@@ -77,9 +79,8 @@ export function buildOrder(params: {
     id: generateOrderId(),
     createdAt: new Date().toISOString(),
     items: orderItems,
-    address,
+    address: { ...address },
     paymentMethod,
-    paymentDetails,
     subtotal: summary.subtotal,
     mrpTotal: summary.mrpTotal,
     productDiscount: summary.productDiscount,
@@ -89,6 +90,38 @@ export function buildOrder(params: {
     total: summary.total,
     status,
     estimatedDelivery: calcEstimatedDelivery(),
+  }
+}
+
+/**
+ * Copy only fields intended for an order receipt into persisted order state.
+ * This also strips payment fields from orders saved by older application versions.
+ */
+export function sanitizeOrderForPersistence(order: Order): Order {
+  return {
+    id: order.id,
+    createdAt: order.createdAt,
+    items: order.items.map((item) => ({
+      productId: item.productId,
+      name: item.name,
+      brand: item.brand,
+      image: item.image,
+      variantLabel: item.variantLabel,
+      quantity: item.quantity,
+      price: item.price,
+      mrp: item.mrp,
+    })),
+    address: { ...order.address },
+    paymentMethod: order.paymentMethod,
+    subtotal: order.subtotal,
+    mrpTotal: order.mrpTotal,
+    productDiscount: order.productDiscount,
+    couponCode: order.couponCode,
+    couponDiscount: order.couponDiscount,
+    delivery: order.delivery,
+    total: order.total,
+    status: order.status,
+    estimatedDelivery: order.estimatedDelivery,
   }
 }
 

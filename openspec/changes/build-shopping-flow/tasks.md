@@ -76,17 +76,17 @@
 
 ## 8. Checkout and Payment Page
 
-- [ ] 8.1 Create `src/pages/Checkout.tsx` with headline "ALMOST YOURS.", redirect logic (empty cart → `/`), address section, payment selector, order summary panel, and Pay button.
-- [ ] 8.2 Implement mock saved address: initialise checkout store slice with a hard-coded address; display it as a read-only card with "Edit" and "Add new address" options; verify both switches work (edit shows filled form, add new shows blank form).
-- [ ] 8.3 Create `src/components/AddressForm.tsx` with controlled inputs for all seven fields; wire `validateAddress` on blur and on submit; verify all seven validation rules fire correctly.
-- [ ] 8.4 Implement UPI payment UI: three app buttons (Google Pay, PhonePe, Paytm) + UPI ID input; selecting an app pre-fills the input; typing clears the app selection; validate `@` format; verify mutual exclusivity and format error.
-- [ ] 8.5 Implement Card payment UI: card number input with live four-digit grouping (spaces inserted automatically), network detection badge (Visa/Mastercard/RuPay from prefix), expiry (MM/YY), CVV, name on card; verify grouping, detection, and all required fields.
-- [ ] 8.6 Implement Net Banking UI: at least five popular bank quick-pick buttons + a full bank dropdown or searchable list; verify selecting from either sets the bank and clears the other.
-- [ ] 8.7 Implement COD: disabled with explanation when payable amount > ₹5,000; selectable with no extra input when ≤ ₹5,000; verify the threshold enforces correctly.
-- [ ] 8.8 Implement Pay button: label shows "Pay ₹X" with the exact payable amount; `disabled` until address and payment are both valid; `isSubmitting` guard blocks double-taps; verify the button is disabled with an incomplete form and enabled with a valid one.
-- [ ] 8.9 Implement responsive order summary: side panel on desktop (≥1024px), sticky summary element on mobile; verify layout in both viewport sizes.
-- [ ] 8.10 Implement mock payment simulation: on valid Pay click, set `isSubmitting = true`, wait 1.5 s, call `setOrder` with generated order ID, cart snapshot, address, payment method, totals, and estimated delivery datetime; navigate to `/order-success`; verify the order object in the store after placement.
-- [ ] 8.11 Commit: `feat(checkout): implement address validation mock payment methods pay button and order placement`.
+- [x] 8.1 Create `src/pages/Checkout.tsx` with headline "ALMOST YOURS.", redirect logic (empty cart → `/`), address section, payment selector, order summary panel, and Pay button.
+- [x] 8.2 Implement mock saved address: initialise checkout store slice with a hard-coded address; display it as a read-only card with "Edit" and "Add new address" options; verify both switches work (edit shows filled form, add new shows blank form).
+- [x] 8.3 Create `src/components/AddressForm.tsx` with controlled inputs for all seven fields; wire `validateAddress` on blur and on submit; verify all seven validation rules fire correctly.
+- [x] 8.4 Implement UPI payment UI: three app buttons (Google Pay, PhonePe, Paytm) + UPI ID input; selecting an app pre-fills the input; typing clears the app selection; validate `@` format; verify mutual exclusivity and format error.
+- [x] 8.5 Implement Card payment UI: card number input with live four-digit grouping (spaces inserted automatically), network detection badge (Visa/Mastercard/RuPay from prefix), expiry (MM/YY), CVV, name on card; verify grouping, detection, and all required fields.
+- [x] 8.6 Implement Net Banking UI: at least five popular bank quick-pick buttons + a full bank dropdown or searchable list; verify selecting from either sets the bank and clears the other.
+- [x] 8.7 Implement COD: disabled with explanation when payable amount > ₹5,000; selectable with no extra input when ≤ ₹5,000; verify the threshold enforces correctly.
+- [x] 8.8 Implement Pay button: label shows "Pay ₹X" with the exact payable amount; `disabled` until address and payment are both valid; `isSubmitting` guard blocks double-taps; verify the button is disabled with an incomplete form and enabled with a valid one.
+- [x] 8.9 Implement responsive order summary: side panel on desktop (≥1024px), sticky summary element on mobile; verify layout in both viewport sizes.
+- [x] 8.10 Implement mock payment simulation: on valid Pay click, set `isSubmitting = true`, wait 1.5 s, call `setOrder` with generated order ID, cart snapshot, address, payment method, totals, and estimated delivery datetime; navigate to `/order-success`; verify the order object in the store after placement.
+- [x] 8.11 Commit: `feat(checkout): implement address validation mock payment methods pay button and order placement`.
 
 ## 9. Order Confirmation Page
 

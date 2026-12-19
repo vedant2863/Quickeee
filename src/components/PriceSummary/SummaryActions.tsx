@@ -8,6 +8,7 @@ interface SummaryActionsProps {
   showPlaceOrderButton: boolean
   onPlaceOrder?: () => void
   isProcessing: boolean
+  isPlaceOrderDisabled: boolean
 }
 
 export default function SummaryActions({
@@ -17,6 +18,7 @@ export default function SummaryActions({
   showPlaceOrderButton,
   onPlaceOrder,
   isProcessing,
+  isPlaceOrderDisabled,
 }: SummaryActionsProps) {
   return (
     <>
@@ -35,7 +37,7 @@ export default function SummaryActions({
           <button
             type="button"
             onClick={onPlaceOrder}
-            disabled={!hasItems || isProcessing}
+            disabled={!hasItems || isProcessing || isPlaceOrderDisabled}
             className="w-full rounded-xl bg-[#D9FF43] py-3.5 font-display text-base font-bold text-[#171717] transition-colors hover:bg-[#c8ee32] disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={`Pay ${formatINR(total)}`}
           >

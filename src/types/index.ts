@@ -110,7 +110,6 @@ export interface Order {
   items: OrderItem[]
   address: Address
   paymentMethod: PaymentMethodType
-  paymentDetails: PaymentDetails
   subtotal: number
   mrpTotal: number
   productDiscount: number
