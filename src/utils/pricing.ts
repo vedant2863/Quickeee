@@ -1,4 +1,5 @@
 import type { CartItem, Coupon } from '../types'
+import { getCouponEligibility } from './coupons'
 
 /** Free delivery threshold in ₹ */
 export const FREE_DELIVERY_THRESHOLD = 999
@@ -60,7 +61,7 @@ export function calcProductDiscount(items: CartItem[]): number {
  * Returns 0 if coupon is null, expired, or minOrder not met.
  */
 export function calcDiscount(subtotal: number, coupon: Coupon | null): number {
-  if (!coupon || coupon.isExpired || subtotal < coupon.minOrder) return 0
+  if (!coupon || !getCouponEligibility(coupon, subtotal).eligible) return 0
 
   switch (coupon.type) {
     case 'flat':
@@ -91,7 +92,12 @@ export function calcDiscount(subtotal: number, coupon: Coupon | null): number {
  */
 export function calcDelivery(subtotal: number, coupon: Coupon | null): number {
   if (subtotal >= FREE_DELIVERY_THRESHOLD) return 0
-  if (coupon && coupon.type === 'freeship' && !coupon.isExpired) return 0
+  if (
+    coupon?.type === 'freeship' &&
+    getCouponEligibility(coupon, subtotal).eligible
+  ) {
+    return 0
+  }
   return DELIVERY_CHARGE
 }
 

@@ -66,13 +66,13 @@
 
 ## 7. Coupon Engine Page
 
-- [ ] 7.1 Create `src/pages/Coupons/Coupons.tsx` as a composition entry point with page-local `components/` and `hooks/`; render Available and Unavailable coupon sections, a code-entry input field, and an Apply button.
-- [ ] 7.2 Create `src/pages/Coupons/components/CouponCard.tsx` showing: code, title, description, minimum order, expiry date, discount terms, Apply/Remove button; mark expired coupons visually; verify all five coupon types render correctly.
-- [ ] 7.3 Implement the Available/Unavailable split using page-local `src/pages/Coupons/hooks/useCoupons.ts` for complex page state; keep coupon eligibility and shortfall business rules in utilities. A coupon is Available when the cart subtotal meets its minimum and it is not expired; verify the sections show the correct shortfall ("Add ₹X more to unlock") or expiry reason.
-- [ ] 7.4 Implement Apply action: validates eligibility, calls `applyCoupon`, then navigates to `/bag`; verify the user lands on the bag with the discount reflected in `PriceSummary`.
-- [ ] 7.5 Implement eligibility errors for the code-entry input: expired code, minimum not met, unrecognised code — verify all three show distinct inline messages.
-- [ ] 7.6 Implement Remove: calls `removeCoupon`; verify discount disappears from `PriceSummary`.
-- [ ] 7.7 Commit: `feat(coupons): implement coupon listing available unavailable split validation and apply navigation`.
+- [x] 7.1 Create `src/pages/Coupons/Coupons.tsx` as a composition entry point with page-local `components/` and `hooks/`; render Available and Unavailable coupon sections, a code-entry input field, and an Apply button.
+- [x] 7.2 Create `src/pages/Coupons/components/CouponCard.tsx` showing: code, title, description, minimum order, expiry date, discount terms, Apply/Remove button; mark expired coupons visually; verify all five coupon types render correctly.
+- [x] 7.3 Implement the Available/Unavailable split using page-local `src/pages/Coupons/hooks/useCoupons.ts` for complex page state; keep coupon eligibility and shortfall business rules in utilities. A coupon is Available when the cart subtotal meets its minimum and it is not expired; verify the sections show the correct shortfall ("Add ₹X more to unlock") or expiry reason.
+- [x] 7.4 Implement Apply action: validates eligibility, calls `applyCoupon`, then navigates to `/bag`; verify the user lands on the bag with the discount reflected in `PriceSummary`.
+- [x] 7.5 Implement eligibility errors for the code-entry input: expired code, minimum not met, unrecognised code — verify all three show distinct inline messages.
+- [x] 7.6 Implement Remove: calls `removeCoupon`; verify discount disappears from `PriceSummary`.
+- [x] 7.7 Commit: `feat(coupons): implement coupon listing available unavailable split validation and apply navigation`.
 
 ## 8. Checkout and Payment Page
 

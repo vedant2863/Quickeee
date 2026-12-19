@@ -1,7 +1,6 @@
 import type { Coupon } from '../types'
 
-// Expiry dates are set in the future so all coupons are valid out of the box.
-// OLDCODE is the one intentionally expired coupon for testing the expired-state UI.
+// Expiry dates are evaluated at runtime; OLDCODE is explicitly expired as well.
 
 export const COUPONS: Coupon[] = [
   {

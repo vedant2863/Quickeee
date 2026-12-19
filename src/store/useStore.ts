@@ -13,6 +13,7 @@ import type {
 } from "../types";
 import { COUPONS } from "../data/coupons";
 import { calcSubtotal } from "../utils/pricing";
+import { getCouponEligibility, isCouponExpired } from "../utils/coupons";
 
 // ─── Mock saved address (pre-filled in checkout) ──────────────────────────────
 
@@ -116,7 +117,7 @@ export const useStore = create<StoreState>()(
         const coupon = get().activeCoupon;
         if (coupon) {
           const newSubtotal = calcSubtotal(remaining);
-          if (newSubtotal < coupon.minOrder) {
+          if (!getCouponEligibility(coupon, newSubtotal).eligible) {
             set({ activeCoupon: null });
           }
         }
@@ -133,9 +134,9 @@ export const useStore = create<StoreState>()(
         // Re-validate the active coupon — a quantity decrease may drop the
         // subtotal below the coupon's minOrder threshold.
         const coupon = get().activeCoupon;
-        if (coupon && coupon.minOrder > 0) {
+        if (coupon) {
           const newSubtotal = calcSubtotal(get().items);
-          if (newSubtotal < coupon.minOrder) {
+          if (!getCouponEligibility(coupon, newSubtotal).eligible) {
             set({ activeCoupon: null });
           }
         }
@@ -198,15 +199,22 @@ export const useStore = create<StoreState>()(
           };
         }
 
-        if (coupon.isExpired) {
+        const eligibility = getCouponEligibility(coupon, subtotal);
+        if (eligibility.reason === "expired") {
           return { ok: false, error: `${coupon.code} has expired` };
         }
 
-        if (subtotal < coupon.minOrder) {
-          const shortfall = coupon.minOrder - subtotal;
+        if (eligibility.reason === "minimum") {
           return {
             ok: false,
-            error: `Add ₹${shortfall.toLocaleString("en-IN")} more to use ${coupon.code}`,
+            error: `Add ₹${eligibility.shortfall.toLocaleString("en-IN")} more to use ${coupon.code} (minimum ₹${coupon.minOrder.toLocaleString("en-IN")})`,
+          };
+        }
+
+        if (get().activeCoupon?.code === coupon.code) {
+          return {
+            ok: false,
+            error: `${coupon.code} is already applied`,
           };
         }
 
@@ -276,7 +284,7 @@ export const useStore = create<StoreState>()(
         const c = state.activeCoupon;
         if (c) {
           const stillValid = COUPONS.find((k) => k.code === c.code);
-          if (!stillValid || stillValid.isExpired) {
+          if (!stillValid || isCouponExpired(stillValid)) {
             state.activeCoupon = null;
           }
         }
