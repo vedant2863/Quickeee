@@ -146,35 +146,39 @@ After `applyCoupon` is called successfully, `useNavigate` from React Router redi
 
 The checkout page holds a `isSubmitting` boolean in component state. When Pay is clicked: (1) `isSubmitting` is set to `true`, (2) the Pay button's `onClick` is wrapped in a guard that returns early if `isSubmitting` is already true, (3) after the 1.5 s mock delay and `setOrder`, `navigate` is called. The button also receives `disabled={isSubmitting}`. This prevents double-tap without any library.
 
-### 16. Component-driven page architecture
+### 16. Page-folder architecture
 
-Every major page lives in its own folder under `src/pages/<PageName>/`:
+Each major page has its own folder under `src/pages/`, a main component that primarily composes page-local components, and a `components/` directory. Add a page-local `hooks/` directory when complex page-specific stateful logic needs extraction; simple pages do not need unnecessary hooks.
 
 ```
-src/pages/ProductListing/
-  ProductListing.tsx          ← composes sections; minimal logic
-  components/                 ← page-specific components
-    HeroSection.tsx
-    CategoryFilter.tsx
-    ProductToolbar.tsx
-    ProductGrid.tsx
-    ProductCard.tsx
-    VariantSelector.tsx
-    AddToBagButton.tsx
-    ProductSkeleton.tsx
-  hooks/
-    useProductFilters.ts      ← search, filter, sort state
+src/pages/
+  ProductListing/
+    ProductListing.tsx
+    components/
+    hooks/useProductFilters.ts
+  ShoppingBag/
+    ShoppingBag.tsx
+    components/
+    hooks/useShoppingBag.ts
+  Coupons/
+    Coupons.tsx
+    components/
+    hooks/useCoupons.ts
+  Checkout/
+    Checkout.tsx
+    components/
+    hooks/useCheckout.ts
+  OrderSuccess/
+    OrderSuccess.tsx
+    components/
 ```
 
 Rules:
-- The main page component composes sections; it does not contain business logic or large JSX blocks.
-- Complex stateful logic (filtering, form state) lives in `hooks/` within the page folder.
-- Cart mutations stay in the Zustand store; pricing stays in `utils/pricing.ts`.
-- Components used by more than one page move to `src/components/`.
-- Page-specific components stay inside their page folder.
-- Props are always strongly typed; no `any`.
-
-This applies to ProductListing, ShoppingBag, Coupons, Checkout, and OrderSuccess.
+- Main page components compose smaller page components and keep JSX and state orchestration focused; avoid giant TSX files, excessive prop drilling, and unnecessary component fragmentation.
+- Page-specific components stay inside that page's `components/` directory. Only components genuinely reused across pages belong in `src/components/`.
+- Props are strongly typed throughout.
+- Shared business logic lives in pure utilities and domain state/mutations live in Zustand. Page hooks coordinate complex page-specific state and call those shared layers rather than duplicating business rules.
+- This structure applies consistently to ProductListing, ShoppingBag, Coupons, Checkout, and OrderSuccess.
 
 ### 17. Deployment
 

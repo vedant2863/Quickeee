@@ -196,7 +196,7 @@ export const PRODUCTS: Product[] = [
     description: 'Hand-poured, 55hr burn time. Earthy amber and cedarwood notes.',
     price: 449,
     mrp: 549,
-    image: 'https://images.unsplash.com/photo-1602874801006-424d6de5f52f?w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&q=80',
     variants: [
       { id: 'life-003-amber', label: 'Amber & Cedar', type: 'flavor', inStock: true },
       { id: 'life-003-citrus', label: 'Citrus & Mint', type: 'flavor', inStock: true },

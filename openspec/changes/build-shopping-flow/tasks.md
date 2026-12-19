@@ -60,9 +60,9 @@
 - [x] 6.3 Implement free-delivery nudge: when `calcFreeDeliveryShortfall(subtotal) > 0`, show "Add ₹X more for free delivery"; verify it disappears once subtotal reaches ₹999.
 - [x] 6.4 Implement coupon section: show a "View Coupons" link when no coupon is applied; show the applied coupon code and a "Remove" button when a coupon is active; verify both states render correctly.
 - [x] 6.5 Wrap the cart item list in `AnimatePresence` for removal animation; verify the exit animation plays when an item is removed.
-- [ ] 6.6 Show `EmptyState` when cart is empty with Continue Shopping link to `/`; verify it renders after all items are removed.
-- [ ] 6.7 Verify all five price summary lines update immediately when quantity or variant changes.
-- [ ] 6.8 Commit: `feat(cart): implement shopping bag with quantity controls variant editing price summary and free delivery nudge`.
+- [x] 6.6 Show `EmptyState` when cart is empty with Continue Shopping link to `/`; verify it renders after all items are removed.
+- [x] 6.7 Verify all five price summary lines update immediately when quantity or variant changes.
+- [x] 6.8 Commit: `feat(cart): implement shopping bag with quantity controls variant editing price summary and free delivery nudge`.
 
 ## 7. Coupon Engine Page
 
@@ -76,12 +76,12 @@
 
 ## 8. Checkout and Payment Page
 
-- [x] 8.1 Create `src/pages/Checkout.tsx` with headline "ALMOST YOURS.", redirect logic (empty cart → `/`), address section, payment selector, order summary panel, and Pay button.
+- [x] 8.1 Create `src/pages/Checkout/Checkout.tsx` as a composition entry point with page-local `components/` and `hooks/useCheckout.ts`; compose the address, payment, and order-summary components with headline "ALMOST YOURS.", redirect logic (empty cart → `/`), and Pay button.
 - [x] 8.2 Implement mock saved address: initialise checkout store slice with a hard-coded address; display it as a read-only card with "Edit" and "Add new address" options; verify both switches work (edit shows filled form, add new shows blank form).
-- [x] 8.3 Create `src/components/AddressForm.tsx` with controlled inputs for all seven fields; wire `validateAddress` on blur and on submit; verify all seven validation rules fire correctly.
-- [x] 8.4 Implement UPI payment UI: three app buttons (Google Pay, PhonePe, Paytm) + UPI ID input; selecting an app pre-fills the input; typing clears the app selection; validate `@` format; verify mutual exclusivity and format error.
-- [x] 8.5 Implement Card payment UI: card number input with live four-digit grouping (spaces inserted automatically), network detection badge (Visa/Mastercard/RuPay from prefix), expiry (MM/YY), CVV, name on card; verify grouping, detection, and all required fields.
-- [x] 8.6 Implement Net Banking UI: at least five popular bank quick-pick buttons + a full bank dropdown or searchable list; verify selecting from either sets the bank and clears the other.
+- [x] 8.3 Create `src/pages/Checkout/components/AddressForm.tsx` with controlled inputs for all seven fields; wire `validateAddress` on blur and on submit; verify all seven validation rules fire correctly.
+- [x] 8.4 Implement UPI payment UI in page-local components under `src/pages/Checkout/components/`: three app buttons (Google Pay, PhonePe, Paytm) + UPI ID input; selecting an app pre-fills the input; typing clears the app selection; validate `@` format; verify mutual exclusivity and format error.
+- [x] 8.5 Implement Card payment UI in page-local components under `src/pages/Checkout/components/`: card number input with live four-digit grouping (spaces inserted automatically), network detection badge (Visa/Mastercard/RuPay from prefix), expiry (MM/YY), CVV, name on card; verify grouping, detection, and all required fields.
+- [x] 8.6 Implement Net Banking UI in page-local components under `src/pages/Checkout/components/`: at least five popular bank quick-pick buttons + a full bank dropdown or searchable list; verify selecting from either sets the bank and clears the other.
 - [x] 8.7 Implement COD: disabled with explanation when payable amount > ₹5,000; selectable with no extra input when ≤ ₹5,000; verify the threshold enforces correctly.
 - [x] 8.8 Implement Pay button: label shows "Pay ₹X" with the exact payable amount; `disabled` until address and payment are both valid; `isSubmitting` guard blocks double-taps; verify the button is disabled with an incomplete form and enabled with a valid one.
 - [x] 8.9 Implement responsive order summary: side panel on desktop (≥1024px), sticky summary element on mobile; verify layout in both viewport sizes.
@@ -90,12 +90,12 @@
 
 ## 9. Order Confirmation Page
 
-- [ ] 9.1 Create `src/pages/OrderSuccess.tsx` with headline "IT'S YOURS!", redirect logic (no completed order → `/`), and full order detail display.
-- [ ] 9.2 Implement animated checkmark using `motion.path` with `pathLength` spring from 0 to 1; verify animation plays on mount within 2 s.
-- [ ] 9.3 Display all required order fields: order ID, order date and time, payment method, payment status ("Paid" or "COD"), ordered products with variant and quantity, delivery address, final amount paid, estimated delivery date; verify every field matches what was stored at checkout.
-- [ ] 9.4 Implement Continue Shopping: calls `clearCart` and `clearOrder`, navigates to `/`; verify both store slices are empty after clicking.
+- [x] 9.1 Create `src/pages/OrderSuccess/OrderSuccess.tsx` as a composition entry point with page-local `components/`, headline "IT'S YOURS!", redirect logic (no completed order → `/`), and full order detail display.
+- [x] 9.2 Implement the page-local `SuccessCheckmark` component with `motion.path` and `pathLength` spring from 0 to 1; verify animation plays on mount within 2 s.
+- [x] 9.3 Display all required order fields in page-local order-detail components: order ID, order date and time, payment method, payment status ("Paid" or "COD"), ordered products with variant and quantity, delivery address, final amount paid, estimated delivery date; verify every field matches what was stored at checkout.
+- [x] 9.4 Implement Continue Shopping: calls `clearCart` and `clearOrder`, navigates to `/`; verify both store slices are empty after clicking.
 - [ ] 9.5 (Optional) Implement mock failure path: if UPI ID is `fail@upi`, show a failure screen after the simulated delay with a "Retry" button that returns to checkout with form data intact; mark this task skipped if time does not allow.
-- [ ] 9.6 Commit: `feat(orders): implement order confirmation with animated checkmark date time and accurate order details`.
+- [x] 9.6 Commit: `feat(orders): implement order confirmation with animated checkmark date time and accurate order details`.
 
 ## 10. Responsive Design and Animations
 
@@ -123,7 +123,7 @@
 
 ## 12. README, Deployment, and Submission Prep
 
-- [ ] 12.1 Write `README.md` with: project overview, features list, tech stack, installation steps, folder structure, screenshots section (placeholder), architecture explanation, local development instructions, deployment instructions, and a note that payment is simulated and no real data is collected; verify the installation steps work as written.
+- [ ] 12.1 Write `README.md` with: project overview, features list, tech stack, installation steps, folder structure, screenshots section (placeholder), architecture explanation including the page-folder, page-local components/hooks, shared-component, utilities, and Zustand conventions, local development instructions, deployment instructions, and a note that payment is simulated and no real data is collected; verify the installation steps work as written.
 - [ ] 12.2 Add `vercel.json` (or `netlify.toml`) for client-side routing rewrites; verify the deployed build serves all five routes correctly.
 - [ ] 12.3 Deploy to Vercel or Netlify; record the live URL; add it to README.
 - [ ] 12.4 Take screenshots of all five screens at both mobile and desktop widths; add to README screenshots section.
