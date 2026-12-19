@@ -5,7 +5,7 @@ import Checkout from "./pages/Checkout";
 import Coupons from "./pages/Coupons";
 import OrderSuccess from "./pages/OrderSuccess";
 import ProductListing from "./pages/ProductListing/ProductListing";
-import ShoppingBag from "./pages/ShoppingBag";
+import ShoppingBag from "./pages/ShoppingBag/ShoppingBag";
 
 function App() {
   return (

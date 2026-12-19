@@ -58,22 +58,22 @@ export default function PriceSummary({
         />
 
         {/* Line 2: Product Discount */}
-        {productDiscount > 0 && (
-          <PriceLine
-            label="Product Discount"
-            value={`−${formatINR(productDiscount)}`}
-            highlight
-          />
-        )}
+        <PriceLine
+          label="Product Discount"
+          value={`−${formatINR(productDiscount)}`}
+          highlight
+        />
 
         {/* Line 3: Coupon Discount */}
-        {couponDiscount > 0 && (
-          <PriceLine
-            label={`Coupon (${activeCoupon?.code ?? ""})`}
-            value={`−${formatINR(couponDiscount)}`}
-            highlight
-          />
-        )}
+        <PriceLine
+          label={
+            activeCoupon
+              ? `Coupon Discount (${activeCoupon.code})`
+              : "Coupon Discount"
+          }
+          value={`−${formatINR(couponDiscount)}`}
+          highlight
+        />
 
         {/* Line 4: Delivery Fee */}
         <PriceLine
@@ -83,7 +83,7 @@ export default function PriceSummary({
         />
 
         {/* Free delivery progress nudge */}
-        {freeDeliveryShortfall > 0 && hasItems && (
+        {freeDeliveryShortfall > 0 && delivery > 0 && hasItems && (
           <p className="text-xs text-[#6B7280] bg-[#F8F7F0] rounded-lg px-3 py-2">
             Add{" "}
             <span className="font-semibold text-[#171717]">
@@ -186,7 +186,7 @@ export default function PriceSummary({
             <span>
               {activeCoupon?.type === "freeship"
                 ? `Free delivery applied with ${activeCoupon.code}`
-                : `Free delivery on orders above ${formatINR(FREE_DELIVERY_THRESHOLD)}`}
+                : `Free delivery on orders of ${formatINR(FREE_DELIVERY_THRESHOLD)}`}
             </span>
           </div>
         </div>

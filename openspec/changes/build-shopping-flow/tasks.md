@@ -55,20 +55,20 @@
 
 ## 6. Shopping Bag Page
 
-- [ ] 6.1 Create `src/pages/ShoppingBag.tsx` with headline "YOUR BAG IS LOOKING GOOD.", cart item list, `PriceSummary`, free-delivery nudge, coupon section, Continue Shopping link, and Proceed to Checkout button.
-- [ ] 6.2 Create `src/components/CartItem.tsx` with: product image, name, variant display, unit price, quantity increment/decrement (min 1), variant-change selector, and remove button; verify decrement at 1 does not go below 1.
-- [ ] 6.3 Implement free-delivery nudge: when `calcFreeDeliveryShortfall(subtotal) > 0`, show "Add ₹X more for free delivery"; verify it disappears once subtotal reaches ₹999.
-- [ ] 6.4 Implement coupon section: show a "View Coupons" link when no coupon is applied; show the applied coupon code and a "Remove" button when a coupon is active; verify both states render correctly.
-- [ ] 6.5 Wrap the cart item list in `AnimatePresence` for removal animation; verify the exit animation plays when an item is removed.
+- [x] 6.1 Create `src/pages/ShoppingBag/ShoppingBag.tsx` as the page composition entry point, with page-local `components/` and `hooks/useShoppingBag.ts`; compose the cart item list, `PriceSummary`, free-delivery nudge, coupon section, Continue Shopping link, and Proceed to Checkout button.
+- [x] 6.2 Create `src/pages/ShoppingBag/components/CartItem.tsx` with: product image, name, variant display, unit price, quantity increment/decrement (min 1), variant-change selector, and remove button; keep this page-specific component out of `src/components/` and verify decrement at 1 does not go below 1.
+- [x] 6.3 Implement free-delivery nudge: when `calcFreeDeliveryShortfall(subtotal) > 0`, show "Add ₹X more for free delivery"; verify it disappears once subtotal reaches ₹999.
+- [x] 6.4 Implement coupon section: show a "View Coupons" link when no coupon is applied; show the applied coupon code and a "Remove" button when a coupon is active; verify both states render correctly.
+- [x] 6.5 Wrap the cart item list in `AnimatePresence` for removal animation; verify the exit animation plays when an item is removed.
 - [ ] 6.6 Show `EmptyState` when cart is empty with Continue Shopping link to `/`; verify it renders after all items are removed.
 - [ ] 6.7 Verify all five price summary lines update immediately when quantity or variant changes.
 - [ ] 6.8 Commit: `feat(cart): implement shopping bag with quantity controls variant editing price summary and free delivery nudge`.
 
 ## 7. Coupon Engine Page
 
-- [ ] 7.1 Create `src/pages/Coupons.tsx` with Available and Unavailable coupon sections, a code-entry input field, and an Apply button.
-- [ ] 7.2 Create `src/components/CouponCard.tsx` showing: code, title, description, minimum order, expiry date, discount terms, Apply/Remove button; mark expired coupons visually; verify all five coupon types render correctly.
-- [ ] 7.3 Implement the Available/Unavailable split: a coupon is Available when the cart subtotal meets its minimum and it is not expired; Unavailable coupons show the shortfall ("Add ₹X more to unlock") or expiry reason; verify both sections populate correctly with different cart amounts.
+- [ ] 7.1 Create `src/pages/Coupons/Coupons.tsx` as a composition entry point with page-local `components/` and `hooks/`; render Available and Unavailable coupon sections, a code-entry input field, and an Apply button.
+- [ ] 7.2 Create `src/pages/Coupons/components/CouponCard.tsx` showing: code, title, description, minimum order, expiry date, discount terms, Apply/Remove button; mark expired coupons visually; verify all five coupon types render correctly.
+- [ ] 7.3 Implement the Available/Unavailable split using page-local `src/pages/Coupons/hooks/useCoupons.ts` for complex page state; keep coupon eligibility and shortfall business rules in utilities. A coupon is Available when the cart subtotal meets its minimum and it is not expired; verify the sections show the correct shortfall ("Add ₹X more to unlock") or expiry reason.
 - [ ] 7.4 Implement Apply action: validates eligibility, calls `applyCoupon`, then navigates to `/bag`; verify the user lands on the bag with the discount reflected in `PriceSummary`.
 - [ ] 7.5 Implement eligibility errors for the code-entry input: expired code, minimum not met, unrecognised code — verify all three show distinct inline messages.
 - [ ] 7.6 Implement Remove: calls `removeCoupon`; verify discount disappears from `PriceSummary`.
